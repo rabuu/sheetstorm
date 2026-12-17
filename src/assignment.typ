@@ -219,7 +219,9 @@
   set document(
     author: if author-names.all(n => type(n) == str) {
       if author-names.len() == 1 { author-names.first() } else { author-names }
-    } else { () },
+    } else {
+      ()
+    },
     title: title,
   )
 

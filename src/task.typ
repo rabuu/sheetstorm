@@ -373,10 +373,14 @@
     c("sheetstorm-theorem-count").update(1)
   }
 
-  let marker = if marker != auto { marker } else {
+  let marker = if marker != auto {
+    marker
+  } else {
     context {
       let depth = state("sheetstorm-subtask").get().len() - 1
-      let numbering = if type(numbering) == array { numbering } else {
+      let numbering = if type(numbering) == array {
+        numbering
+      } else {
         (numbering,)
       }
       assert(

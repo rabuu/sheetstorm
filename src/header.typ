@@ -41,7 +41,9 @@
       if date != none {
         context date.display(if date-format == auto {
           i18n.date-format()
-        } else { date-format })
+        } else {
+          date-format
+        })
       },
       if tutor != none [#tutor-prefix: #tutor],
       extra-left,
@@ -50,7 +52,9 @@
     // center
     header-section((
       course,
-      if show-title-on-first-page { title } else {
+      if show-title-on-first-page {
+        title
+      } else {
         context {
           let n = counter(page).get().first()
           if n != 1 { title }
