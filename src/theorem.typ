@@ -41,11 +41,13 @@
   fill: none,
   /// The `stroke` value of the environment box. -> stroke
   stroke: none,
-  /// The `inset` value of the environment box. -> length
-  inset: 0em,
-  /// The `outset` value of the environment box. -> length
+  /// Left-indentation of the environment box. -> none | length
+  indent: none,
+  /// The `inset` value of the environment box. -> relative | dictionary
+  inset: (:),
+  /// The `outset` value of the environment box. -> relative | dictionary
   outset: 0.5em,
-  /// The `radius` value of the environment box. -> length
+  /// The `radius` value of the environment box. -> relative | dictionary
   radius: 0em,
   /// The `above` value of the environment box. -> length
   above: 1.3em,
@@ -75,6 +77,13 @@
     let numbering = if numbering != none [ #numbering]
     let name = if name != none [ (#name)]
     [#prefix-style[#kind#numbering]#name#prefix-style[.]]
+  }
+
+  if indent != none {
+    if type(inset) != dictionary {
+      inset = (rest: inset)
+    }
+    inset.insert("left", indent)
   }
 
   if emphasized { content = emph(content) }
@@ -156,11 +165,13 @@
   fill: none,
   /// The `stroke` value of the proof box. -> stroke
   stroke: none,
-  /// The `inset` value of the proof box. -> length
-  inset: 0em,
-  /// The `outset` value of the proof box. -> length
+  /// Left-indentation of the environment box. -> none | length
+  indent: none,
+  /// The `inset` value of the environment box. -> relative | dictionary
+  inset: (:),
+  /// The `outset` value of the environment box. -> relative | dictionary
   outset: 0.5em,
-  /// The `radius` value of the proof box. -> length
+  /// The `radius` value of the environment box. -> relative | dictionary
   radius: 0em,
   /// The `above` value of the proof box. -> length
   above: 1em,
@@ -177,6 +188,7 @@
     numbering: none,
     fill: fill,
     stroke: stroke,
+    indent: indent,
     inset: inset,
     outset: outset,
     radius: radius,
