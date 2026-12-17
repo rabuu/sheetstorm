@@ -46,8 +46,8 @@
 
   #proof[This is a standard proof.]
 
-  #proof(qed: $q.e.d.$)[
-    This proof ends with a custom symbol.
+  #proof(qed: $q.e.d.$, indent: 1em)[
+    This proof ends with a custom symbol and is indented.
   ]
 
   #example[This is a very interesting example.]
