@@ -11,6 +11,7 @@
 
 ### Added
 - Added `signal` option for `todo`
+- Added `indent` option for environment blocks
 
 ## [0.5.1] - 2026-04-03
 
