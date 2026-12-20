@@ -1,7 +1,7 @@
 #import "header.typ": header-content
 #import "widgets.typ"
 #import "i18n.typ"
-#import "util.typ": is-some, to-content
+#import "util.typ": is-some
 #import "todo.typ": todo-box
 #import "ref.typ": ref-wrapper
 

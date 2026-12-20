@@ -9,9 +9,6 @@
 ///
 /// -> array
 #let _handle_points(points) = {
-  let current-points
-  let display-points
-
   if type(points) == int {
     return (points, [#points])
   } else if type(points) == array and points.all(p => type(p) == int) {
@@ -159,12 +156,15 @@
     c("sheetstorm-theorem-count").update(1)
   }
 
-  let maybe-todo = context {
+  let display-todo = context {
     let curr-task-end = query(selector(<sheetstorm-task-end>).after(here()))
       .first()
       .location()
     let curr-todo-count = c("sheetstorm-todo").at(curr-task-end).first()
-    if (curr-todo-count > 0) { todo-box() }
+    if (curr-todo-count > 0) {
+      h(0.7em)
+      todo-box()
+    }
   }
 
   let title = {
@@ -182,10 +182,7 @@
 
     text
 
-    if todo-show and maybe-todo != none {
-      h(0.7em)
-      maybe-todo
-    }
+    if todo-show { display-todo }
   }
 
   // maybe colbreak before task
