@@ -76,7 +76,7 @@
   ///
   /// *Example*
   /// ```typst
-  /// #show assignment.with(
+  /// #show: assignment.with(
   ///   authors: (
   ///     (name: "John Doe", id: 123456, email: "john@doe.com"),
   ///     (name: "Max Mustermann", id: 761524),
@@ -126,11 +126,11 @@
   page-numbering: "1 / 1",
   /// Whether to show the title in the header on the first page as well. -> bool
   header-show-title-on-first-page: false,
-  /// Extra content that is displayed in the left header column. -> content | str
+  /// Extra content that is displayed in the left header column. -> none | content | str
   header-extra-left: none,
-  /// Extra content that is displayed in the center header column. -> content | str
+  /// Extra content that is displayed in the center header column. -> none | content | str
   header-extra-center: none,
-  /// Extra content that is displayed in the right header column. -> content | str
+  /// Extra content that is displayed in the right header column. -> none | content | str
   header-extra-right: none,
   /// The word that prefixes the tutor name in the header. -> content | str
   header-tutor-prefix: context i18n.translate("Tutor"),
@@ -157,7 +157,7 @@
   /// Whether to disable basic page settings.
   ///
   /// Don't use this option in a normal document.
-  /// It is included to use in sepecific settings like example rendering.
+  /// It is included to use in specific settings like example rendering.
   ///
   /// -> bool
   disable-page-configuration: false,
@@ -167,7 +167,7 @@
   ///
   /// By default, the info box is display first and the score box second.
   ///
-  /// -> false
+  /// -> bool
   widget-order-reversed: false,
   /// The horizontal gap between the widgets. -> length
   widget-column-gap: 4em,
@@ -197,9 +197,9 @@
   score-box-cell-width: 4.5em,
   /// Whether to display the info box. -> bool
   info-box-enabled: false,
-  /// Whether to show the authors `id` values the info box. -> bool
+  /// Whether to show the authors `id` values in the info box. -> bool
   info-box-show-ids: true,
-  /// Whether to show the authors `email` values the info box. -> bool
+  /// Whether to show the authors `email` values in the info box. -> bool
   info-box-show-emails: true,
   /// The `inset` value of the info box. -> length
   info-box-inset: 0.7em,
