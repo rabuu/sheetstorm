@@ -25,9 +25,9 @@
   bonus-counts-for-sum: false,
   /// Whether to fill all available horizontal space. -> bool
   fill-space: false,
-  /// The `inset` value of the score box. -> length
-  cell-width: 4.5em,
   /// The `cell-width` value of the score box. -> length
+  cell-width: 4.5em,
+  /// The `inset` value of the score box. -> length
   inset: 0.7em,
 ) = context {
   let empty = v(1em)
