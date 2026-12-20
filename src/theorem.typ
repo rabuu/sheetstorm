@@ -157,7 +157,7 @@
 #let proof(
   /// The prefix that displayed at the beginning of the proof. -> content | str
   prefix: context i18n.translate("Proof"),
-  /// The symbol that marks the end of the proof. -> content
+  /// The symbol that marks the end of the proof. -> content | none
   qed: $square$,
   /// The styling of the `prefix`. -> function
   prefix-style: emph,
@@ -182,6 +182,8 @@
   /// The body of the proof. -> content
   body,
 ) = {
+  let qed = if qed != none [#h(1fr)\u{2060}#box[#h(1em)#qed]]
+
   _styled_environment(
     kind: prefix,
     prefix-style: prefix-style,
@@ -195,5 +197,5 @@
     above: above,
     below: below,
     width: width,
-  )[#body #h(1fr)\u{2060}#box[#h(1em)#qed]]
+  )[#body#qed]
 }

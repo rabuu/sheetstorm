@@ -8,6 +8,7 @@
 
 ### Fixed
 - Fixed centering issue in (sub)task text blocks
+- Fixed spacing issue for `proof(qed: none)`
 
 ### Added
 - Added `signal` option for `todo`
